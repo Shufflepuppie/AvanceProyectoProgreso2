@@ -44,7 +44,11 @@ public class Ventana {
                         JOptionPane.showMessageDialog(null, "Seleccione categoría y tipo.", "Error", JOptionPane.ERROR_MESSAGE);
                         return;
                     }
-                    gestor.agregarTransaccion(descripcion, monto, categoria, tipo);
+                    Transaccion t = gestor.agregarTransaccion(descripcion, monto, categoria, tipo);
+
+                    if (t == null) {
+                        return;
+                    }
                     txtDescTrans.setText("");
                     txtMontoTrans.setText("");
                     if (cboCategoriaTrans.getItemCount() > 0) {
@@ -54,8 +58,9 @@ public class Ventana {
                         cboTipoTrans.setSelectedIndex(0);
                     }
                     StringBuilder sb = new StringBuilder();
+
                     sb.append("Listado de transacciones:\n\n");
-                    for (Transaccion t : gestor.getTransacciones()) {
+                    for (Transaccion tr : gestor.getTransacciones()) {
                         sb.append(" - ").append(t.toString()).append("\n");
                     }
                     sb.append("\nSaldo actual: $").append(gestor.calcularSaldo());
