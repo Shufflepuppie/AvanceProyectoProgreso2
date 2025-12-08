@@ -61,7 +61,7 @@ public class Ventana {
 
                     sb.append("Listado de transacciones:\n\n");
                     for (Transaccion tr : gestor.getTransacciones()) {
-                        sb.append(" - ").append(t.toString()).append("\n");
+                        sb.append(" - ").append(tr.toString()).append("\n");
                     }
                     sb.append("\nSaldo actual: $").append(gestor.calcularSaldo());
                     txtTransList.setText(sb.toString());
@@ -182,3 +182,4 @@ public class Ventana {
         frame.setVisible(true);
     }
 }
+
