@@ -32,7 +32,7 @@ public class GestorTransacciones {
             }
         }
 
-        // 2️⃣ Si es INGRESO o un GASTO válido, entonces se agrega
+        // Si es INGRESO o un GASTO válido, entonces se agrega
         transacciones.add(t);
         pilaHistorial.push(t);
 
@@ -73,4 +73,5 @@ public class GestorTransacciones {
     public int getCantidadTransacciones() {
         return transacciones.size();
     }
+
 }
